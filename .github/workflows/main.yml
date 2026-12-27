@@ -21,8 +21,10 @@ jobs:
 
       - name: Install and Connect Tailscale
         run: |
-          winget install --id Tailscale.Tailscale -e --accept-package-agreements --accept-source-agreements
+          choco install tailscale -y
           $env:Path += ";C:\Program Files\Tailscale"
+          Start-Service Tailscale -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 5
           tailscale up --authkey=${{ secrets.TAILSCALE_AUTHKEY }} --hostname=github-cloudpc --unattended
 
       - name: Get Tailscale IP
