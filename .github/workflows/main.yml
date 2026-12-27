@@ -23,10 +23,7 @@ jobs:
 
       - name: Install and Connect Tailscale
         run: |
-          $url = "https://tailscale.com" + "stable/tailscale-setup-latest-amd64.msi"
-          Invoke-WebRequest -Uri $url -OutFile "tailscale.msi"
-          Start-Process msiexec.exe -Wait -ArgumentList '/I tailscale.msi /quiet /norestart'
-          Start-Sleep -Seconds 10
+          choco install tailscale -y
           $env:Path += ";C:\Program Files\Tailscale"
           Start-Service Tailscale -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 5
